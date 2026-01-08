@@ -1,0 +1,117 @@
+# Configuration version (required)
+version: 1.2.5
+
+# Cache settings: Set to true to enable caching
+cache: true
+
+# Specify which tools should be available
+includedTools: [
+    "google", # Google Search
+    "GoogleSearch.js", # Google Search (alternative)
+    "calculator", # Calculator
+    "wolfram", # Wolfram computational engine
+    "Wolfram.js", # Wolfram (alternative)
+    "stable-diffusion", # Stable Diffusion
+    "StableDiffusion.js", # Stable Diffusion (alternative)
+    "tavily_search_results_json", # Tavily Search
+    "TavilySearchResults.js", # Tavily Search (alternative)
+    "azure-ai-search", # Azure AI Search
+    "AzureAISearch.js", # Azure AI Search (alternative)
+    "web_search", # Web search
+    "web_search.json", # Web search (alternative)
+    "dalle", # DALL-E image generation
+    "DALLE3.js", # DALL-E (alternative)
+    "dall-e", #Why do you need both
+    "DALL-E.js", # DALL-E (alternative)
+    #"image_gen_oai", # OpenAI image generationm hosted in US
+    "web-browser", # Web browsing
+    "chain", # Agent chaining
+  ]
+registration:
+  socialLogins: ["google"]
+
+# Custom interface configuration
+interface:
+  endpointsMenu: true
+  modelSelect: true
+  parameters: true
+  sidePanel: true
+  presets: true
+  prompts: true
+  bookmarks: true
+  multiConvo: true
+  agents: true
+
+# Model descriptions and specifications
+modelSpecs:
+  enforce: false
+  prioritize: true
+  list:
+    - name: "gpt-4o"
+      label: "GPT-4o"
+      description: "🇸🇪 - Körs i Sverige - Passar bra för de flesta uppgifter"
+      preset:
+        endpoint: "azureOpenAI"
+        model: "gpt-4o"
+
+    - name: "gpt-4.1"
+      label: "GPT-4.1"
+      description: "🇪🇺 - Mer avancerad modell, för mer komplicerade uppgifter"
+      preset:
+        endpoint: "azureOpenAI"
+        model: "gpt-4.1"
+
+    - name: "o4-mini"
+      label: "o4-Mini"
+      description: "🇪🇺 - En tänkande modell, för de allra mest komplexa uppgifterna"
+      preset:
+        endpoint: "azureOpenAI"
+        model: "o4-mini"
+
+# Definition of custom endpoints
+endpoints:
+  azureOpenAI:
+    titleModel: "gpt-4.1"
+    summarize: true
+    summaryModel: "gpt-4.1"
+    titleConvo: true
+    assistants: true
+    groups:
+      - group: "test"
+        apiKey: "${AZURE_OPENAI_API_KEY}"
+        instanceName: "skolverket-gpt"
+        baseURL: https://ai-skolverketgpt-foundry.cognitiveservices.azure.com/openai/deployments/
+        assistants: true
+        version: 2025-01-01-preview
+        models:
+          gpt-4.1:
+            deploymentName: gpt-4.1
+            version: 2025-01-01-preview
+          gpt-4o:
+            deploymentName: gpt-4o
+            version: 2025-01-01-preview
+          o4-mini:
+            deploymentName: o4-mini
+            version: 2025-01-01-preview
+          gpt-5:
+            deploymentName: gpt-5
+            version: 2025-01-01-preview
+
+  agents:
+    disableBuilder: false
+    recursionLimit: 50
+    maxRecursionLimit: 100
+    capabilities:
+      - "file_search" # RAG/file search
+      - "tools"
+      - "actions" # Custom tools from OpenAPI specs
+      - "chain" # Agent chaining
+      - "artifacts" # Artifact creation
+    maxCitations: 30
+    maxCitationsPerFile: 7
+    minRelevanceScore: 0.45
+
+mcpServers:
+  planned-edu-mcp:
+    type: streamable-http
+    url: https://conapp-planned-edu-mcp.victoriouscoast-0a6ee601.swedencentral.azurecontainerapps.io/mcp/
